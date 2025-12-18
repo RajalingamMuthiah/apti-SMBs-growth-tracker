@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apti - Growth Intelligence & Campaign Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Custom animations and transitions */
+        * {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.4s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(16px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+        
+        .slide-up {
+            animation: slideUp 0.5s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(24px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+        
+        .hidden { 
+            display: none; 
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom gradient backgrounds */
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .gradient-subtle {
+            background: linear-gradient(to bottom right, #f8fafc, #e0e7ff);
+        }
+        
+        /* Card hover effects */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        /* Input focus states */
+        input:focus, select:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+        
+        /* Button press effect */
+        button:active {
+            transform: scale(0.98);
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans antialiased">
+
+    <!-- Navigation Bar -->
+    <nav class="bg-white/80 backdrop-blur-lg border-b border-gray-200/50 fixed w-full top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-18">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-xl flex items-center justify-center shadow-md">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <span class="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">Apti</span>
+                </div>
+                <div id="nav-actions" class="flex items-center gap-3">
+                    <!-- Dynamic navigation items will be inserted here -->
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="pt-18 min-h-screen">
+
+        <!-- Landing Page -->
+        <section id="landing-page" class="page">
+            <!-- Hero Section -->
+            <div class="relative overflow-hidden gradient-subtle">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
+                    <div class="text-center max-w-4xl mx-auto slide-up">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 bg-white/80 backdrop-blur-sm rounded-full shadow-sm border border-indigo-100 mb-8">
+                            <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                            <span class="text-sm font-medium text-gray-700">Now in Early Access</span>
+                        </div>
+                        
+                        <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold text-gray-900 mb-6 leading-tight">
+                            Track Growth<br/>
+                            <span class="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">Beyond Ads</span>
+                        </h1>
+                        
+                        <p class="text-xl md:text-2xl text-gray-600 mb-4 font-medium">
+                            The all-in-one growth intelligence platform for SMBs
+                        </p>
+                        
+                        <p class="text-lg text-gray-500 mb-10 max-w-2xl mx-auto leading-relaxed">
+                            Understand what's really working—from paid ads to WhatsApp outreach, 
+                            referrals, and organic communities. Make data-driven decisions that grow your business.
+                        </p>
+                        
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                            <button onclick="navigateTo('signup')" 
+                                    class="w-full sm:w-auto bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-8 py-4 rounded-xl font-semibold shadow-lg shadow-indigo-500/30 hover:shadow-xl hover:shadow-indigo-500/40 hover:scale-105 transition-all duration-200 flex items-center justify-center gap-2">
+                                Get Early Access
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                                </svg>
+                            </button>
+                            <button onclick="navigateTo('login')" 
+                                    class="w-full sm:w-auto bg-white text-gray-700 px-8 py-4 rounded-xl font-semibold border-2 border-gray-300 hover:border-indigo-400 hover:bg-gray-50 shadow-sm hover:shadow-md transition-all duration-200">
+                                Sign In
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Dashboard Preview Mockup -->
+                    <div class="mt-20 max-w-6xl mx-auto">
+                        <div class="bg-white rounded-2xl shadow-2xl border border-gray-200 p-4 sm:p-8">
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                                <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-4 rounded-xl">
+                                    <div class="text-sm text-blue-600 font-medium mb-1">Total Leads</div>
+                                    <div class="text-2xl font-bold text-blue-900">2,847</div>
+                                    <div class="text-xs text-blue-600 mt-1">↑ 12%</div>
+                                </div>
+                                <div class="bg-gradient-to-br from-green-50 to-green-100 p-4 rounded-xl">
+                                    <div class="text-sm text-green-600 font-medium mb-1">Conversion</div>
+                                    <div class="text-2xl font-bold text-green-900">4.2%</div>
+                                    <div class="text-xs text-green-600 mt-1">↑ 0.8%</div>
+                                </div>
+                                <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-4 rounded-xl">
+                                    <div class="text-sm text-purple-600 font-medium mb-1">CAC</div>
+                                    <div class="text-2xl font-bold text-purple-900">$45</div>
+                                    <div class="text-xs text-purple-600 mt-1">↓ $8</div>
+                                </div>
+                                <div class="bg-gradient-to-br from-amber-50 to-amber-100 p-4 rounded-xl">
+                                    <div class="text-sm text-amber-600 font-medium mb-1">ROI</div>
+                                    <div class="text-2xl font-bold text-amber-900">287%</div>
+                                    <div class="text-xs text-amber-600 mt-1">↑ 23%</div>
+                                </div>
+                            </div>
+                            <div class="h-40 bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl flex items-center justify-center">
+                                <svg class="w-16 h-16 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature Highlights -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                        Everything you need to grow smarter
+                    </h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                        Powerful features designed for modern SMBs and agencies
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow border border-gray-100 card-hover">
+                        <div class="w-14 h-14 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center mb-6 shadow-md">
+                            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Multi-Channel Attribution</h3>
+                        <p class="text-gray-600 leading-relaxed">Track performance across ads, WhatsApp, referrals, and organic channels in one unified dashboard.</p>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow border border-gray-100 card-hover">
+                        <div class="w-14 h-14 bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl flex items-center justify-center mb-6 shadow-md">
+                            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Actionable Insights</h3>
+                        <p class="text-gray-600 leading-relaxed">Get clear recommendations on where to invest your marketing budget for maximum ROI and growth.</p>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow border border-gray-100 card-hover">
+                        <div class="w-14 h-14 bg-gradient-to-br from-green-500 to-teal-600 rounded-2xl flex items-center justify-center mb-6 shadow-md">
+                            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Built for SMBs</h3>
+                        <p class="text-gray-600 leading-relaxed">Simple, affordable, and powerful. No technical expertise required—start tracking growth in minutes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login Page -->
+        <section id="login-page" class="page hidden">
+            <div class="min-h-screen flex items-center justify-center px-4 py-12 gradient-subtle">
+                <div class="max-w-md w-full">
+                    <div class="text-center mb-8">
+                        <div class="inline-flex items-center gap-3 mb-6">
+                            <div class="w-12 h-12 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-xl flex items-center justify-center shadow-lg">
+                                <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                            </div>
+                            <span class="text-3xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">Apti</span>
+                        </div>
+                        <h2 class="text-3xl font-bold text-gray-900 mb-2">Welcome back</h2>
+                        <p class="text-gray-600">Sign in to your account to continue</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl shadow-xl border border-gray-200 p-8">
+                        <form onsubmit="handleLogin(event)" class="space-y-5">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Email address</label>
+                                <input type="email" id="login-email" required
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-xl transition-all duration-200"
+                                       placeholder="you@company.com">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Password</label>
+                                <input type="password" id="login-password" required
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-xl transition-all duration-200"
+                                       placeholder="Enter your password">
+                            </div>
+                            <button type="submit" 
+                                    class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-3.5 rounded-xl font-semibold shadow-lg shadow-indigo-500/30 hover:shadow-xl hover:shadow-indigo-500/40 transition-all duration-200">
+                                Sign In
+                            </button>
+                        </form>
+
+                        <p class="mt-6 text-center text-gray-600">
+                            Don't have an account? 
+                            <button onclick="navigateTo('signup')" class="text-indigo-600 font-semibold hover:text-indigo-700 transition-colors">
+                                Sign up
+                            </button>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Signup Page -->
+        <section id="signup-page" class="page hidden">
+            <div class="min-h-screen flex items-center justify-center px-4 py-12 gradient-subtle">
+                <div class="max-w-md w-full">
+                    <div class="text-center mb-8">
+                        <div class="inline-flex items-center gap-3 mb-6">
+                            <div class="w-12 h-12 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-xl flex items-center justify-center shadow-lg">
+                                <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                            </div>
+                            <span class="text-3xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">Apti</span>
+                        </div>
+                        <h2 class="text-3xl font-bold text-gray-900 mb-2">Get started free</h2>
+                        <p class="text-gray-600">Create your account in seconds</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl shadow-xl border border-gray-200 p-8">
+                        <form onsubmit="handleSignup(event)" class="space-y-5">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Full Name</label>
+                                <input type="text" id="signup-name" required
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-xl transition-all duration-200"
+                                       placeholder="John Doe">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Email address</label>
+                                <input type="email" id="signup-email" required
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-xl transition-all duration-200"
+                                       placeholder="you@company.com">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Password</label>
+                                <input type="password" id="signup-password" required minlength="6"
+                                       class="w-full px-4 py-3 border border-gray-300 rounded-xl transition-all duration-200"
+                                       placeholder="At least 6 characters">
+                                <p class="text-xs text-gray-500 mt-1">Use at least 6 characters for better security</p>
+                            </div>
+                            <button type="submit" 
+                                    class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-3.5 rounded-xl font-semibold shadow-lg shadow-indigo-500/30 hover:shadow-xl hover:shadow-indigo-500/40 transition-all duration-200">
+                                Create Account
+                            </button>
+                        </form>
+
+                        <p class="mt-6 text-center text-gray-600">
+                            Already have an account? 
+                            <button onclick="navigateTo('login')" class="text-indigo-600 font-semibold hover:text-indigo-700 transition-colors">
+                                Sign in
+                            </button>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Onboarding Page -->
+        <section id="onboarding-page" class="page hidden">
+            <div class="min-h-screen flex items-center justify-center px-4 py-12 gradient-subtle">
+                <div class="max-w-2xl w-full">
+                    <div class="bg-white rounded-2xl shadow-xl border border-gray-200 p-8 md:p-10">
+                    
+                    <!-- Progress Indicator -->
+                    <div class="mb-10">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-sm font-semibold text-gray-700">Step <span id="current-step">1</span> of 3</span>
+                            <span class="text-sm font-semibold text-indigo-600"><span id="step-progress">33</span>% Complete</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3 shadow-inner">
+                            <div id="progress-bar" class="bg-gradient-to-r from-indigo-600 to-purple-600 h-3 rounded-full transition-all duration-500 shadow-md" style="width: 33%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Step 1: Business Type -->
+                    <div id="onboarding-step-1" class="onboarding-step">
+                        <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-3">What describes your business?</h2>
+                        <p class="text-gray-600 mb-8">Help us customize your experience</p>
+                        
+                        <div class="space-y-4">
+                            <label class="flex items-start p-5 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-indigo-500 hover:bg-indigo-50/50 transition-all duration-200 card-hover">
+                                <input type="radio" name="business-type" value="SMB" class="w-5 h-5 text-indigo-600 mt-0.5">
+                                <div class="ml-4">
+                                    <div class="font-bold text-gray-900 mb-1">Small/Medium Business</div>
+                                    <div class="text-sm text-gray-600">I'm growing my own business</div>
+                                </div>
+                            </label>
+                            <label class="flex items-start p-5 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-indigo-500 hover:bg-indigo-50/50 transition-all duration-200 card-hover">
+                                <input type="radio" name="business-type" value="Agency" class="w-5 h-5 text-indigo-600 mt-0.5">
+                                <div class="ml-4">
+                                    <div class="font-bold text-gray-900 mb-1">Agency</div>
+                                    <div class="text-sm text-gray-600">I manage campaigns for clients</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Primary Goal -->
+                    <div id="onboarding-step-2" class="onboarding-step hidden">
+                        <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-3">What's your primary goal?</h2>
+                        <p class="text-gray-600 mb-8">We'll optimize your dashboard for this objective</p>
+                        
+                        <div class="space-y-4">
+                            <label class="flex items-start p-5 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-indigo-500 hover:bg-indigo-50/50 transition-all duration-200 card-hover">
+                                <input type="radio" name="primary-goal" value="Leads" class="w-5 h-5 text-indigo-600 mt-0.5">
+                                <div class="ml-4">
+                                    <div class="font-bold text-gray-900 mb-1">Generate Leads</div>
+                                    <div class="text-sm text-gray-600">Collect contact information from prospects</div>
+                                </div>
+                            </label>
+                            <label class="flex items-start p-5 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-indigo-500 hover:bg-indigo-50/50 transition-all duration-200 card-hover">
+                                <input type="radio" name="primary-goal" value="Sales" class="w-5 h-5 text-indigo-600 mt-0.5">
+                                <div class="ml-4">
+                                    <div class="font-bold text-gray-900 mb-1">Drive Sales</div>
+                                    <div class="text-sm text-gray-600">Convert customers and increase revenue</div>
+                                </div>
+                            </label>
+                            <label class="flex items-start p-5 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-indigo-500 hover:bg-indigo-50/50 transition-all duration-200 card-hover">
+                                <input type="radio" name="primary-goal" value="Awareness" class="w-5 h-5 text-indigo-600 mt-0.5">
+                                <div class="ml-4">
+                                    <div class="font-bold text-gray-900 mb-1">Build Awareness</div>
+                                    <div class="text-sm text-gray-600">Reach more people and grow brand recognition</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Marketing Channels -->
+                    <div id="onboarding-step-3" class="onboarding-step hidden">
+                        <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-3">Which channels do you use?</h2>
+                        <p class="text-gray-600 mb-8">Select all that apply</p>
+                        
+                        <div class="space-y-4">
+                            <label class="flex items-start p-5 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-indigo-500 hover:bg-indigo-50/50 transition-all duration-200 card-hover">
+                                <input type="checkbox" name="channels" value="Ads" class="w-5 h-5 text-indigo-600 rounded mt-0.5">
+                                <div class="ml-4">
+                                    <div class="font-bold text-gray-900 mb-1">Paid Ads</div>
+                                    <div class="text-sm text-gray-600">Google, Meta, LinkedIn ads</div>
+                                </div>
+                            </label>
+                            <label class="flex items-start p-5 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-indigo-500 hover:bg-indigo-50/50 transition-all duration-200 card-hover">
+                                <input type="checkbox" name="channels" value="WhatsApp" class="w-5 h-5 text-indigo-600 rounded mt-0.5">
+                                <div class="ml-4">
+                                    <div class="font-bold text-gray-900 mb-1">WhatsApp</div>
+                                    <div class="text-sm text-gray-600">Direct messaging and outreach</div>
+                                </div>
+                            </label>
+                            <label class="flex items-start p-5 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-indigo-500 hover:bg-indigo-50/50 transition-all duration-200 card-hover">
+                                <input type="checkbox" name="channels" value="Referral" class="w-5 h-5 text-indigo-600 rounded mt-0.5">
+                                <div class="ml-4">
+                                    <div class="font-bold text-gray-900 mb-1">Referrals</div>
+                                    <div class="text-sm text-gray-600">Word of mouth and customer referrals</div>
+                                </div>
+                            </label>
+                            <label class="flex items-start p-5 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-indigo-500 hover:bg-indigo-50/50 transition-all duration-200 card-hover">
+                                <input type="checkbox" name="channels" value="Organic" class="w-5 h-5 text-indigo-600 rounded mt-0.5">
+                                <div class="ml-4">
+                                    <div class="font-bold text-gray-900 mb-1">Organic/Community</div>
+                                    <div class="text-sm text-gray-600">Social media, content, SEO</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="flex justify-between mt-10 pt-6 border-t border-gray-200">
+                        <button id="back-btn" onclick="previousStep()" 
+                                class="px-6 py-3 border-2 border-gray-300 text-gray-700 rounded-xl font-semibold hover:bg-gray-50 hover:border-gray-400 transition-all duration-200 hidden">
+                            Back
+                        </button>
+                        <button id="next-btn" onclick="nextStep()" 
+                                class="ml-auto px-8 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl font-semibold shadow-lg shadow-indigo-500/30 hover:shadow-xl hover:shadow-indigo-500/40 transition-all duration-200">
+                            Continue
+                        </button>
+                        <button id="finish-btn" onclick="finishOnboarding()" 
+                                class="ml-auto px-8 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl font-semibold shadow-lg shadow-indigo-500/30 hover:shadow-xl hover:shadow-indigo-500/40 transition-all duration-200 hidden">
+                            Get Started
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Create Campaign Page -->
+        <section id="create-campaign-page" class="page hidden">
+            <div class="min-h-screen gradient-subtle py-12">
+                <div class="max-w-3xl mx-auto px-4">
+                    <!-- Header -->
+                    <div class="text-center mb-8">
+                        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">Create New Campaign</h2>
+                        <p class="text-lg text-gray-600">Launch a new marketing campaign in minutes</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl shadow-xl border border-gray-200 p-8 md:p-10">
+                        <form onsubmit="handleCreateCampaign(event)" class="space-y-8">
+                            <!-- Campaign Name -->
+                            <div>
+                                <label class="block text-sm font-bold text-gray-900 mb-3">Campaign Name</label>
+                                <input type="text" id="campaign-name" required
+                                       class="w-full px-4 py-3.5 border border-gray-300 rounded-xl transition-all duration-200 text-lg"
+                                       placeholder="e.g., Summer Sale 2025">
+                                <p class="text-sm text-gray-500 mt-2">Choose a memorable name for your campaign</p>
+                            </div>
+
+                            <!-- Campaign Type -->
+                            <div>
+                                <label class="block text-sm font-bold text-gray-900 mb-3">Campaign Type</label>
+                                <select id="campaign-type" required
+                                        class="w-full px-4 py-3.5 border border-gray-300 rounded-xl transition-all duration-200 text-lg bg-white">
+                                    <option value="">Select campaign type</option>
+                                    <option value="Ads">Paid Ads</option>
+                                    <option value="Referral">Referral Program</option>
+                                    <option value="Influencer">Influencer Partnership</option>
+                                    <option value="Community">Community Building</option>
+                                </select>
+                            </div>
+
+                            <!-- Channel Selection -->
+                            <div>
+                                <label class="block text-sm font-bold text-gray-900 mb-3">Primary Channel</label>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <label class="flex items-center justify-center p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-indigo-500 hover:bg-indigo-50/50 transition-all duration-200">
+                                        <input type="radio" name="campaign-channel" value="Google Ads" class="w-4 h-4 text-indigo-600">
+                                        <span class="ml-3 font-semibold text-gray-900">Google Ads</span>
+                                    </label>
+                                    <label class="flex items-center justify-center p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-indigo-500 hover:bg-indigo-50/50 transition-all duration-200">
+                                        <input type="radio" name="campaign-channel" value="Meta Ads" class="w-4 h-4 text-indigo-600">
+                                        <span class="ml-3 font-semibold text-gray-900">Meta Ads</span>
+                                    </label>
+                                    <label class="flex items-center justify-center p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-indigo-500 hover:bg-indigo-50/50 transition-all duration-200">
+                                        <input type="radio" name="campaign-channel" value="WhatsApp" class="w-4 h-4 text-indigo-600">
+                                        <span class="ml-3 font-semibold text-gray-900">WhatsApp</span>
+                                    </label>
+                                    <label class="flex items-center justify-center p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-indigo-500 hover:bg-indigo-50/50 transition-all duration-200">
+                                        <input type="radio" name="campaign-channel" value="Organic" class="w-4 h-4 text-indigo-600">
+                                        <span class="ml-3 font-semibold text-gray-900">Organic</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Budget -->
+                            <div>
+                                <label class="block text-sm font-bold text-gray-900 mb-3">Campaign Budget</label>
+                                <div class="relative">
+                                    <span class="absolute left-4 top-4 text-gray-500 text-lg font-semibold">$</span>
+                                    <input type="number" id="campaign-budget" required min="100" step="100"
+                                           class="w-full pl-8 pr-4 py-3.5 border border-gray-300 rounded-xl transition-all duration-200 text-lg"
+                                           placeholder="1000">
+                                </div>
+                                <p class="text-sm text-gray-500 mt-2">Minimum budget: $100</p>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="flex flex-col sm:flex-row gap-4 pt-6 border-t border-gray-200">
+                                <button type="button" onclick="navigateTo('dashboard')"
+                                        class="flex-1 px-6 py-3.5 border-2 border-gray-300 text-gray-700 rounded-xl font-semibold hover:bg-gray-50 hover:border-gray-400 transition-all duration-200">
+                                    Cancel
+                                </button>
+                                <button type="submit" 
+                                        class="flex-1 px-6 py-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl font-semibold shadow-lg shadow-indigo-500/30 hover:shadow-xl hover:shadow-indigo-500/40 transition-all duration-200">
+                                    Create Campaign
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Add Funds Page -->
+        <section id="add-funds-page" class="page hidden">
+            <div class="min-h-screen gradient-subtle py-12 flex items-center justify-center">
+                <div class="max-w-md w-full px-4">
+                    <!-- Header -->
+                    <div class="text-center mb-8">
+                        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">Add Funds</h2>
+                        <p class="text-lg text-gray-600">Top up your campaign wallet</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl shadow-xl border border-gray-200 p-8">
+                        <!-- Current Balance -->
+                        <div class="bg-gradient-to-br from-indigo-50 to-purple-50 border-2 border-indigo-200 rounded-2xl p-6 mb-8">
+                            <div class="flex items-center gap-2 mb-2">
+                                <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+                                </svg>
+                                <span class="text-sm font-semibold text-indigo-700">Current Balance</span>
+                            </div>
+                            <div class="text-4xl font-bold text-indigo-900">$<span id="current-balance">0</span></div>
+                        </div>
+
+                        <form onsubmit="handleAddFunds(event)" class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-bold text-gray-900 mb-3">Amount to Add</label>
+                                <div class="relative">
+                                    <span class="absolute left-4 top-4 text-gray-500 text-lg font-semibold">$</span>
+                                    <input type="number" id="funds-amount" required min="50" step="50"
+                                           class="w-full pl-8 pr-4 py-3.5 border border-gray-300 rounded-xl transition-all duration-200 text-lg"
+                                           placeholder="500">
+                                </div>
+                                <p class="text-sm text-gray-500 mt-2">Minimum: $50</p>
+                            </div>
+
+                            <!-- Quick Amount Buttons -->
+                            <div class="grid grid-cols-3 gap-3">
+                                <button type="button" onclick="setFundsAmount(100)" 
+                                        class="px-4 py-3 border-2 border-gray-300 rounded-xl font-semibold text-gray-700 hover:border-indigo-500 hover:text-indigo-600 hover:bg-indigo-50/50 transition-all duration-200">
+                                    $100
+                                </button>
+                                <button type="button" onclick="setFundsAmount(500)" 
+                                        class="px-4 py-3 border-2 border-gray-300 rounded-xl font-semibold text-gray-700 hover:border-indigo-500 hover:text-indigo-600 hover:bg-indigo-50/50 transition-all duration-200">
+                                    $500
+                                </button>
+                                <button type="button" onclick="setFundsAmount(1000)" 
+                                        class="px-4 py-3 border-2 border-gray-300 rounded-xl font-semibold text-gray-700 hover:border-indigo-500 hover:text-indigo-600 hover:bg-indigo-50/50 transition-all duration-200">
+                                    $1000
+                                </button>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="flex flex-col gap-3 pt-4">
+                                <button type="submit" 
+                                        class="w-full px-6 py-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl font-semibold shadow-lg shadow-indigo-500/30 hover:shadow-xl hover:shadow-indigo-500/40 transition-all duration-200">
+                                    Add Funds
+                                </button>
+                                <button type="button" onclick="navigateTo('dashboard')"
+                                        class="w-full px-6 py-3.5 border-2 border-gray-300 text-gray-700 rounded-xl font-semibold hover:bg-gray-50 hover:border-gray-400 transition-all duration-200">
+                                    Cancel
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Success Message (initially hidden) -->
+                        <div id="funds-success" class="hidden mt-6 p-4 bg-green-50 border-2 border-green-200 rounded-xl">
+                            <div class="flex items-center gap-2">
+                                <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <p class="text-green-800 font-semibold">Funds added successfully!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Page -->
+        <section id="dashboard-page" class="page hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                
+                <!-- Welcome Banner -->
+                <div class="bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-700 rounded-2xl shadow-xl p-8 md:p-10 mb-8 text-white relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-32 -mt-32"></div>
+                    <div class="absolute bottom-0 left-0 w-48 h-48 bg-white/10 rounded-full -ml-24 -mb-24"></div>
+                    <div class="relative z-10">
+                        <h1 class="text-3xl md:text-4xl font-bold mb-2">Welcome back, <span id="dashboard-username">User</span>! 👋</h1>
+                        <p class="text-indigo-100 text-lg">Here's what's happening with your campaigns today</p>
+                    </div>
+                </div>
+
+                <!-- Main Layout: Content Left + Utility Right -->
+                <div class="grid lg:grid-cols-10 gap-6 lg:gap-8">
+                    
+                    <!-- Main Content Area (Left, ~70%) -->
+                    <div class="lg:col-span-7 space-y-6 lg:space-y-8">
+                        
+                        <!-- KPI Cards -->
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                            <div class="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 border border-gray-100 card-hover">
+                                <div class="flex justify-between items-start mb-3">
+                                    <div class="text-sm font-semibold text-gray-600">Total Leads</div>
+                                    <div class="w-11 h-11 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center shadow-md">
+                                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="text-3xl md:text-4xl font-bold text-gray-900 mb-2" id="kpi-leads">2,847</div>
+                                <div class="text-sm text-green-600 font-semibold">↑ 12% vs last month</div>
+                            </div>
+
+                            <div class="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 border border-gray-100 card-hover">
+                                <div class="flex justify-between items-start mb-3">
+                                    <div class="text-sm font-semibold text-gray-600">Conversion</div>
+                                    <div class="w-11 h-11 bg-gradient-to-br from-green-500 to-green-600 rounded-xl flex items-center justify-center shadow-md">
+                                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="text-3xl md:text-4xl font-bold text-gray-900 mb-2" id="kpi-conversion">4.2%</div>
+                                <div class="text-sm text-green-600 font-semibold">↑ 0.8% vs last month</div>
+                            </div>
+
+                            <div class="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 border border-gray-100 card-hover">
+                                <div class="flex justify-between items-start mb-3">
+                                    <div class="text-sm font-semibold text-gray-600">CAC</div>
+                                    <div class="w-11 h-11 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl flex items-center justify-center shadow-md">
+                                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="text-3xl md:text-4xl font-bold text-gray-900 mb-2" id="kpi-cac">$45</div>
+                                <div class="text-sm text-green-600 font-semibold">↓ $8 vs last month</div>
+                            </div>
+
+                            <div class="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 border border-gray-100 card-hover">
+                                <div class="flex justify-between items-start mb-3">
+                                    <div class="text-sm font-semibold text-gray-600">ROI</div>
+                                    <div class="w-11 h-11 bg-gradient-to-br from-amber-500 to-amber-600 rounded-xl flex items-center justify-center shadow-md">
+                                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <div class="text-3xl md:text-4xl font-bold text-gray-900 mb-2" id="kpi-roi">287%</div>
+                                <div class="text-sm text-green-600 font-semibold">↑ 23% vs last month</div>
+                            </div>
+                        </div>
+
+                        <!-- Channel Performance -->
+                        <div class="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 md:p-8 border border-gray-100">
+                            <h3 class="text-xl md:text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+                                <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                </svg>
+                                Channel Performance
+                            </h3>
+                            <canvas id="channel-chart" class="w-full" style="max-height: 320px;"></canvas>
+                        </div>
+
+                        <!-- Recent Campaigns -->
+                        <div class="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 md:p-8 border border-gray-100">
+                            <h3 class="text-xl md:text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+                                <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                                </svg>
+                                Recent Campaigns
+                            </h3>
+                            <div id="campaigns-list" class="space-y-3">
+                                <div class="text-sm text-gray-500 text-center py-12 bg-gray-50 rounded-xl">
+                                    No campaigns yet. Create your first campaign to get started!
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Right Utility Panel (~30%) -->
+                    <div class="lg:col-span-3 space-y-6">
+                        
+                        <!-- Quick Actions -->
+                        <div class="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 border border-gray-100">
+                            <div class="flex items-center gap-2 mb-5">
+                                <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                                <h3 class="text-lg font-bold text-gray-900">Quick Actions</h3>
+                            </div>
+                            <div class="space-y-3">
+                                <button onclick="navigateTo('create-campaign')" 
+                                        class="w-full flex items-center justify-center gap-3 px-4 py-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl font-semibold shadow-lg shadow-indigo-500/30 hover:shadow-xl hover:shadow-indigo-500/40 transition-all duration-200">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                                    </svg>
+                                    <span>Create Campaign</span>
+                                </button>
+                                <button onclick="navigateTo('add-funds')" 
+                                        class="w-full flex items-center justify-center gap-3 px-4 py-3.5 bg-white border-2 border-gray-300 text-gray-700 rounded-xl font-semibold hover:border-indigo-400 hover:bg-indigo-50/50 hover:shadow-md transition-all duration-200">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span>Add Funds</span>
+                                </button>
+                                <button onclick="navigateTo('dashboard')" 
+                                        class="w-full flex items-center justify-center gap-3 px-4 py-3.5 bg-white border-2 border-gray-300 text-gray-700 rounded-xl font-semibold hover:border-indigo-400 hover:bg-indigo-50/50 hover:shadow-md transition-all duration-200">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                                    </svg>
+                                    <span>View Dashboard</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Wallet Balance -->
+                        <div class="bg-gradient-to-br from-indigo-600 to-purple-700 rounded-2xl shadow-xl p-6 border border-indigo-400 text-white relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16"></div>
+                            <div class="relative z-10">
+                                <div class="flex items-center gap-2 mb-4">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+                                    </svg>
+                                    <h3 class="text-lg font-bold">Wallet Balance</h3>
+                                </div>
+                                <div class="text-4xl md:text-5xl font-bold mb-2">$<span id="dashboard-balance">0</span></div>
+                                <p class="text-indigo-100 text-sm">Available for campaigns</p>
+                            </div>
+                        </div>
+
+                        <!-- Key Insights -->
+                        <div class="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 border border-gray-100">
+                            <div class="flex items-center gap-2 mb-5">
+                                <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                                </svg>
+                                <h3 class="text-lg font-bold text-gray-900">Key Insights</h3>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="p-4 bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200 rounded-xl hover:shadow-md transition-all duration-200">
+                                    <div class="text-xs font-bold text-blue-900 mb-1 flex items-center gap-1">
+                                        <span>💡</span>
+                                        <span>Top Performer</span>
+                                    </div>
+                                    <div class="text-sm text-blue-800 leading-relaxed">WhatsApp: 32% lower CAC</div>
+                                </div>
+                                <div class="p-4 bg-gradient-to-br from-green-50 to-green-100 border border-green-200 rounded-xl hover:shadow-md transition-all duration-200">
+                                    <div class="text-xs font-bold text-green-900 mb-1 flex items-center gap-1">
+                                        <span>📈</span>
+                                        <span>Growing Fast</span>
+                                    </div>
+                                    <div class="text-sm text-green-800 leading-relaxed">Referrals: +45% this week</div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // ===========================
+        // State Management
+        // ===========================
+        let currentPage = 'landing';
+        let onboardingStep = 1;
+        let onboardingData = {};
+        let chartInstance = null;
+
+        // ===========================
+        // Navigation Functions
+        // ===========================
+        function navigateTo(page) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+            
+            // Show target page with animation
+            const targetPage = document.getElementById(page + '-page');
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+                targetPage.classList.add('fade-in');
+                currentPage = page;
+                
+                // Update navigation bar based on page
+                updateNavigation();
+                
+                // Initialize page-specific features
+                if (page === 'dashboard') {
+                    initDashboard();
+                }
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function updateNavigation() {
+            const navActions = document.getElementById('nav-actions');
+            const user = JSON.parse(localStorage.getItem('apti_user') || 'null');
+            
+            if (user && (currentPage === 'dashboard' || currentPage === 'create-campaign' || currentPage === 'add-funds')) {
+                navActions.innerHTML = `
+                    <button onclick="navigateTo('dashboard')" 
+                            class="text-gray-700 hover:text-indigo-600 font-semibold transition-colors duration-200">
+                        Dashboard
+                    </button>
+                    <button onclick="logout()" 
+                            class="px-5 py-2.5 bg-gray-100 text-gray-700 rounded-xl font-semibold hover:bg-gray-200 transition-all duration-200 shadow-sm">
+                        Logout
+                    </button>
+                `;
+            } else if (currentPage === 'landing') {
+                navActions.innerHTML = `
+                    <button onclick="navigateTo('login')" 
+                            class="text-gray-700 hover:text-indigo-600 font-semibold transition-colors duration-200">
+                        Sign In
+                    </button>
+                    <button onclick="navigateTo('signup')" 
+                            class="px-5 py-2.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl font-semibold shadow-lg shadow-indigo-500/30 hover:shadow-xl hover:shadow-indigo-500/40 transition-all duration-200">
+                        Get Started
+                    </button>
+                `;
+            } else {
+                navActions.innerHTML = '';
+            }
+        }
+
+        // ===========================
+        // Authentication Functions
+        // ===========================
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            // Simple validation - check if user exists in localStorage
+            const users = JSON.parse(localStorage.getItem('apti_users') || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                localStorage.setItem('apti_user', JSON.stringify(user));
+                navigateTo('dashboard');
+            } else {
+                alert('Invalid credentials. Please try again or sign up.');
+            }
+        }
+
+        function handleSignup(event) {
+            event.preventDefault();
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            
+            // Create new user
+            const user = { name, email, password };
+            
+            // Store in users list
+            const users = JSON.parse(localStorage.getItem('apti_users') || '[]');
+            users.push(user);
+            localStorage.setItem('apti_users', JSON.stringify(users));
+            
+            // Set as current user
+            localStorage.setItem('apti_user', JSON.stringify(user));
+            
+            // Navigate to onboarding
+            navigateTo('onboarding');
+        }
+
+        function logout() {
+            localStorage.removeItem('apti_user');
+            navigateTo('landing');
+        }
+
+        // ===========================
+        // Onboarding Functions
+        // ===========================
+        function nextStep() {
+            // Validate current step
+            if (onboardingStep === 1) {
+                const businessType = document.querySelector('input[name="business-type"]:checked');
+                if (!businessType) {
+                    alert('Please select your business type');
+                    return;
+                }
+                onboardingData.businessType = businessType.value;
+            } else if (onboardingStep === 2) {
+                const goal = document.querySelector('input[name="primary-goal"]:checked');
+                if (!goal) {
+                    alert('Please select your primary goal');
+                    return;
+                }
+                onboardingData.primaryGoal = goal.value;
+            }
+            
+            // Move to next step
+            if (onboardingStep < 3) {
+                document.getElementById(`onboarding-step-${onboardingStep}`).classList.add('hidden');
+                onboardingStep++;
+                document.getElementById(`onboarding-step-${onboardingStep}`).classList.remove('hidden');
+                
+                // Update progress
+                updateOnboardingProgress();
+            }
+        }
+
+        function previousStep() {
+            if (onboardingStep > 1) {
+                document.getElementById(`onboarding-step-${onboardingStep}`).classList.add('hidden');
+                onboardingStep--;
+                document.getElementById(`onboarding-step-${onboardingStep}`).classList.remove('hidden');
+                
+                // Update progress
+                updateOnboardingProgress();
+            }
+        }
+
+        function updateOnboardingProgress() {
+            const progress = (onboardingStep / 3) * 100;
+            document.getElementById('current-step').textContent = onboardingStep;
+            document.getElementById('step-progress').textContent = Math.round(progress);
+            document.getElementById('progress-bar').style.width = progress + '%';
+            
+            // Show/hide buttons
+            document.getElementById('back-btn').classList.toggle('hidden', onboardingStep === 1);
+            document.getElementById('next-btn').classList.toggle('hidden', onboardingStep === 3);
+            document.getElementById('finish-btn').classList.toggle('hidden', onboardingStep !== 3);
+        }
+
+        function finishOnboarding() {
+            // Collect channels from step 3
+            const channels = Array.from(document.querySelectorAll('input[name="channels"]:checked'))
+                                  .map(cb => cb.value);
+            
+            if (channels.length === 0) {
+                alert('Please select at least one marketing channel');
+                return;
+            }
+            
+            onboardingData.channels = channels;
+            
+            // Save onboarding data to user profile
+            const user = JSON.parse(localStorage.getItem('apti_user'));
+            user.onboarding = onboardingData;
+            localStorage.setItem('apti_user', JSON.stringify(user));
+            
+            // Initialize wallet balance
+            if (!localStorage.getItem('apti_wallet')) {
+                localStorage.setItem('apti_wallet', '0');
+            }
+            
+            // Navigate to dashboard
+            navigateTo('dashboard');
+        }
+
+        // ===========================
+        // Campaign Functions
+        // ===========================
+        function handleCreateCampaign(event) {
+            event.preventDefault();
+            
+            const campaign = {
+                id: Date.now(),
+                name: document.getElementById('campaign-name').value,
+                type: document.getElementById('campaign-type').value,
+                channel: document.querySelector('input[name="campaign-channel"]:checked')?.value || 'Not specified',
+                budget: parseFloat(document.getElementById('campaign-budget').value),
+                createdAt: new Date().toISOString(),
+                status: 'Active'
+            };
+            
+            // Check if user has sufficient balance
+            const balance = parseFloat(localStorage.getItem('apti_wallet') || '0');
+            if (balance < campaign.budget) {
+                alert('Insufficient funds. Please add funds to your wallet first.');
+                navigateTo('add-funds');
+                return;
+            }
+            
+            // Deduct budget from wallet
+            localStorage.setItem('apti_wallet', (balance - campaign.budget).toString());
+            
+            // Save campaign
+            const campaigns = JSON.parse(localStorage.getItem('apti_campaigns') || '[]');
+            campaigns.push(campaign);
+            localStorage.setItem('apti_campaigns', JSON.stringify(campaigns));
+            
+            // Reset form
+            event.target.reset();
+            
+            // Navigate to dashboard
+            alert('Campaign created successfully!');
+            navigateTo('dashboard');
+        }
+
+        // ===========================
+        // Wallet Functions
+        // ===========================
+        function setFundsAmount(amount) {
+            document.getElementById('funds-amount').value = amount;
+        }
+
+        function handleAddFunds(event) {
+            event.preventDefault();
+            
+            const amount = parseFloat(document.getElementById('funds-amount').value);
+            const currentBalance = parseFloat(localStorage.getItem('apti_wallet') || '0');
+            const newBalance = currentBalance + amount;
+            
+            // Update balance
+            localStorage.setItem('apti_wallet', newBalance.toString());
+            
+            // Show success message
+            document.getElementById('funds-success').classList.remove('hidden');
+            document.getElementById('current-balance').textContent = newBalance.toFixed(0);
+            
+            // Reset form
+            event.target.reset();
+            
+            // Hide success message and redirect after 2 seconds
+            setTimeout(() => {
+                document.getElementById('funds-success').classList.add('hidden');
+                navigateTo('dashboard');
+            }, 2000);
+        }
+
+        // ===========================
+        // Dashboard Functions
+        // ===========================
+        function initDashboard() {
+            const user = JSON.parse(localStorage.getItem('apti_user'));
+            if (!user) {
+                navigateTo('landing');
+                return;
+            }
+            
+            // Update username
+            document.getElementById('dashboard-username').textContent = user.name.split(' ')[0];
+            
+            // Update wallet balance
+            const balance = parseFloat(localStorage.getItem('apti_wallet') || '0');
+            document.getElementById('dashboard-balance').textContent = balance.toFixed(0);
+            document.getElementById('current-balance').textContent = balance.toFixed(0);
+            
+            // Load campaigns
+            loadCampaigns();
+            
+            // Initialize chart
+            initChannelChart();
+        }
+
+        function loadCampaigns() {
+            const campaigns = JSON.parse(localStorage.getItem('apti_campaigns') || '[]');
+            const campaignsList = document.getElementById('campaigns-list');
+            
+            if (campaigns.length === 0) {
+                campaignsList.innerHTML = `
+                    <div class="text-sm text-gray-500 text-center py-12 bg-gray-50 rounded-xl">
+                        <svg class="w-16 h-16 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                        </svg>
+                        <p class="font-medium text-gray-900 mb-1">No campaigns yet</p>
+                        <p class="text-xs text-gray-500">Create your first campaign to get started!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Show last 5 campaigns
+            campaignsList.innerHTML = campaigns.slice(-5).reverse().map(campaign => `
+                <div class="flex justify-between items-center p-4 border-2 border-gray-200 rounded-xl hover:border-indigo-300 hover:bg-indigo-50/30 transition-all duration-200">
+                    <div class="flex-1">
+                        <div class="font-bold text-gray-900 mb-1">${campaign.name}</div>
+                        <div class="text-sm text-gray-600">${campaign.type} • ${campaign.channel}</div>
+                    </div>
+                    <div class="text-right ml-4">
+                        <div class="font-bold text-gray-900 text-lg">$${campaign.budget}</div>
+                        <div class="inline-flex items-center gap-1 text-xs text-green-600 bg-green-50 px-2 py-1 rounded-full font-semibold">
+                            <span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>
+                            ${campaign.status}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function initChannelChart() {
+            const ctx = document.getElementById('channel-chart');
+            if (!ctx) return;
+            
+            // Destroy existing chart if any
+            if (chartInstance) {
+                chartInstance.destroy();
+            }
+            
+            // Create new chart with modern styling
+            chartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Paid Ads', 'WhatsApp', 'Referrals', 'Organic'],
+                    datasets: [{
+                        label: 'Leads Generated',
+                        data: [892, 1234, 456, 265],
+                        backgroundColor: [
+                            'rgba(99, 102, 241, 0.8)',
+                            'rgba(34, 197, 94, 0.8)',
+                            'rgba(168, 85, 247, 0.8)',
+                            'rgba(251, 191, 36, 0.8)'
+                        ],
+                        borderColor: [
+                            'rgb(99, 102, 241)',
+                            'rgb(34, 197, 94)',
+                            'rgb(168, 85, 247)',
+                            'rgb(251, 191, 36)'
+                        ],
+                        borderWidth: 2,
+                        borderRadius: 8,
+                        borderSkipped: false,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                            padding: 12,
+                            titleFont: {
+                                size: 14,
+                                weight: 'bold'
+                            },
+                            bodyFont: {
+                                size: 13
+                            },
+                            borderColor: 'rgba(255, 255, 255, 0.1)',
+                            borderWidth: 1
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                display: true,
+                                color: 'rgba(0, 0, 0, 0.05)',
+                                drawBorder: false
+                            },
+                            ticks: {
+                                font: {
+                                    size: 12,
+                                    weight: '600'
+                                },
+                                color: '#6b7280'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                font: {
+                                    size: 12,
+                                    weight: '600'
+                                },
+                                color: '#6b7280'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // ===========================
+        // Initialize App
+        // ===========================
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check if user is logged in
+            const user = JSON.parse(localStorage.getItem('apti_user') || 'null');
+            
+            if (user) {
+                // User is logged in, go to dashboard
+                navigateTo('dashboard');
+            } else {
+                // Show landing page
+                navigateTo('landing');
+            }
+        });
+    </script>
+
+</body>
+</html>
